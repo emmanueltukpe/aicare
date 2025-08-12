@@ -58,6 +58,10 @@ ai-carebot/
 
 ### Prerequisites
 
+**Note**: This project includes configuration to resolve import conflicts between Uvicorn and Pylance/VS Code. The setup ensures both the server and IDE work correctly with the same import style.
+
+### Prerequisites
+
 - Python 3.10 or higher
 - pip (Python package manager)
 - Git
@@ -90,7 +94,21 @@ ai-carebot/
    carebot-env\Scripts\activate
    ```
 
-4. **Start the backend server**:
+4. **Start the backend server** (choose one method):
+
+   **Method 1 - Using the provided script (recommended)**:
+   ```bash
+   # From project root
+   ./scripts/run_server.sh
+   ```
+
+   **Method 2 - Using Python launcher**:
+   ```bash
+   # From project root
+   python scripts/run_server.py
+   ```
+
+   **Method 3 - Traditional method**:
    ```bash
    cd backend
    python app.py
@@ -111,7 +129,8 @@ ai-carebot/
 
 #### AI Operations
 - **POST** `/query` - Process user queries with RAG
-- **POST** `/upload` - Upload PDF documents to knowledge base
+- **POST** `/upload` - Upload PDF documents to knowledge base (legacy)
+- **POST** `/upload-pdf` - Upload and process PDF documents with text extraction and chunking
 
 ### Example Usage
 
@@ -140,7 +159,7 @@ Configuration is managed through environment variables and the `backend/.env` fi
 ```env
 # Application settings
 APP_NAME=AI CareBot
-DEBUG=true
+APP_VERSION=0.1.0
 HOST=0.0.0.0
 PORT=8000
 
