@@ -90,6 +90,7 @@ dmypy.json
 data/pdfs/*.pdf
 data/embeddings/*.faiss
 data/embeddings/*.pkl
+data/chunks/*.json
 *.db
 *.sqlite
 
@@ -109,7 +110,7 @@ Thumbs.db
 .streamlit/
 
 # Model files (large files)
-models/
+# models/
 *.bin
 *.safetensors
 

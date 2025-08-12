@@ -5,11 +5,9 @@ This module handles all configuration settings for the application,
 including environment variables, default values, and validation.
 """
 
-
-import os
 from pathlib import Path
 from typing import List, Optional
-from pydantic_settings import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict
 from pydantic import Field
 
 
@@ -40,6 +38,8 @@ class Settings(BaseSettings):
                           description="PDF storage directory")
     embeddings_dir: Path = Field(default=Path(
         "../data/embeddings"), description="Embeddings storage directory")
+    chunks_dir: Path = Field(default=Path("../data/chunks"),
+                             description="Text chunks storage directory")
 
     # Model settings
     embedding_model: str = Field(
@@ -70,11 +70,11 @@ class Settings(BaseSettings):
     log_level: str = Field(default="INFO", description="Logging level")
     log_file: Optional[str] = Field(default=None, description="Log file path")
 
-    class Config:
-        """Pydantic configuration."""
-        env_file = ".env"
-        env_file_encoding = "utf-8"
-        case_sensitive = False
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        case_sensitive=False
+    )
 
 
 # Global settings instance
@@ -92,6 +92,7 @@ def create_directories() -> None:
         settings.data_dir,
         settings.pdf_dir,
         settings.embeddings_dir,
+        settings.chunks_dir,
     ]
 
     for directory in directories:
